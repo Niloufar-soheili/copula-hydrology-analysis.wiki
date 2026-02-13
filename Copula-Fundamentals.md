@@ -4,7 +4,7 @@ Once you have defined your problem, the next step is understanding the "engine" 
 
 ---
 
-## 1. Sklar’s Theorem: The "Magic" of Separation
+## 1. Sklar’s Theorem:
 
 The foundation of all copula modeling is **Sklar’s Theorem**. it states that any multivariate joint distribution $F(x_1, \ldots, x_n)$ can be uniquely decomposed into its marginal properties and its dependence structure.
 
