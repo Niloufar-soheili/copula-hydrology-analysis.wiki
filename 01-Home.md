@@ -81,7 +81,6 @@ The mathematical structure of your copula depends on whether you are analyzing j
 | **Joint Probability** | $$P(X \le x, Y \le y)$$ | Compound risk and multivariate thresholds. |
 | **Conditional Distribution** | $$f_{Y \mid X}(y \mid x^*)$$ | Seasonal forecasting and climate-conditioned predictions. |
 | **Return Period** | $$T = \frac{1}{P(X > x, Y > y)}$$ | Infrastructure design for compound extremes. |
-| **Probabilistic Rating Curve** | $$f_{Q \mid H}(q \mid h^*)$$ | Replacing deterministic curves with a full uncertainty PDF for Discharge. |
 
 ---
 
