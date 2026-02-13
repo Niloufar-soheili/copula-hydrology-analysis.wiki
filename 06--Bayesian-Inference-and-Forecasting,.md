@@ -37,7 +37,7 @@ Where:
 
 
 ---
-## 3. Practical Simulation Recipe
+## 3. Practical Simulation
 
 To generate the forecast, we propagate posterior parameter samples $(k)$ through the following workflow:
 
