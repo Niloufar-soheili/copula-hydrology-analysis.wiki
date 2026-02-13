@@ -5,7 +5,6 @@ The purpose of this framework is to build a step‑by‑step methodology for for
 A clear problem definition is the foundation of the entire workflow—every technical choice (data preparation, marginals, copula family, and conditional structure) depends on the logic established here.
 
 ---
-
 ## 1. Clarify the Forecasting Question
 
 Begin with a single, precise sentence to ground your research:
@@ -14,20 +13,30 @@ Begin with a single, precise sentence to ground your research:
 
 This sentence forces you to articulate the target, the predictors, the temporal resolution, and the required output.
 
+---
+
 ### Examples from Hydrologic Applications
 
-* **Seasonal Streamflow Forecasting** * **$Y$**: Spring seasonal flow (or spring SSI)  
-    * **$X$**: Winter flow (or fall + winter flows)  
-    * **Goal**: Predictive distribution of spring flow or drought category.
-* **Compound Flooding** * **$Y$**: Coastal water level or inundation indicator  
-    * **$X$**: Storm surge, rainfall, and/or river discharge  
-    * **Goal**: Joint/conditional probabilities of “high surge + heavy rain” events.
-* **Hydrologic Drought Monitoring** * **$Y$**: Future drought index (SSI, SPI)  
-    * **$X$**: Past flows, precipitation, or climate indices (ENSO, PDO)  
-    * **Goal**: Probability of entering a specific drought category next season.
-* **Probabilistic Rating Curve** * **$Y$**: Discharge ($Q$)  
-    * **$X$**: Stage ($H$)  
-    * **Goal**: Full predictive distribution $f_{Q|H}(q \mid h^*)$ rather than a single deterministic value.
+* **Seasonal Streamflow Forecasting**
+    * **$Y$ (Target):** Spring seasonal flow (or Spring SSI)
+    * **$X$ (Predictor):** Winter flow (or Fall + Winter flows)
+    * **Goal:** Obtain the predictive distribution of spring flow or drought category.
+
+* **Compound Flooding**
+    * **$Y$ (Target):** Coastal water level or inundation indicator.
+    * **$X$ (Predictor):** Storm surge, rainfall, and/or river discharge.
+    * **Goal:** Estimate joint/conditional probabilities of “high surge + heavy rain” events.
+
+* **Hydrologic Drought Monitoring**
+    * **$Y$ (Target):** Future drought index (SSI, SPI).
+    * **$X$ (Predictor):** Past flows, precipitation, or climate indices (ENSO, PDO).
+    * **Goal:** Calculate the probability of entering a specific drought category next season.
+
+* **Probabilistic Stage Estimation (Inverse Rating Curve)**
+    * **$Y$ (Target):** Stage ($H$).
+    * **$X$ (Predictor):** Discharge ($Q$).
+    * **Goal:** Generate a full predictive distribution $$f_{H \mid Q}(h \mid q^*)$$ to understand the water level uncertainty for a given flow rate.
+
 
 ---
 
