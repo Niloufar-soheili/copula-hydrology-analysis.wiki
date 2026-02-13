@@ -2,7 +2,7 @@
 # Defining the Problem: What Are You Trying to Model?
 
 The purpose of this framework is to build a step‑by‑step methodology for forecasting a future hydrologic variable using **copula‑based dependence modeling** within a **Bayesian inference structure**.  
-A clear problem definition is the foundation of the entire workflow—every technical choice (data preparation, marginals, copula family, and conditional structure) depends on the logic established here.
+A clear problem definition is the foundation of the entire workflow, every technical choice (data preparation, marginals, copula family, and conditional structure) depends on the logic established here.
 
 ---
 ## 1. Clarify the Forecasting Question
