@@ -32,7 +32,7 @@ This sentence forces you to articulate the target, the predictors, the temporal 
     * **$X$ (Predictor):** Past flows, precipitation, or climate indices (ENSO, PDO).
     * **Goal:** Calculate the probability of entering a specific drought category next season.
 
-* **Probabilistic Stage Estimation (Inverse Rating Curve)**
+* **Probabilistic Stage Estimation**
     * **$Y$ (Target):** Stage ($H$).
     * **$X$ (Predictor):** Discharge ($Q$).
     * **Goal:** Generate a full predictive distribution $$f_{H \mid Q}(h \mid q^*)$$ to understand the water level uncertainty for a given flow rate.
