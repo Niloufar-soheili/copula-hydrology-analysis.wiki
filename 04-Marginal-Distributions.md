@@ -41,7 +41,7 @@ You use the ranks of the data without assuming a distribution shape.
 To ensure a high-quality marginal fit, follow these three sub-steps for each variable:
 
 ### Sub-step 1: Candidate Selection
-Don't just pick one distribution. Select 3–4 candidates based on the physical nature of your data (e.g., if the data cannot be negative, don't use a Normal distribution).
+Select 3–4 candidates based on the physical nature of your data.
 
 ### Sub-step 2: Goodness-of-Fit (GoF) Tests
 Evaluate which distribution represents your data most accurately:
