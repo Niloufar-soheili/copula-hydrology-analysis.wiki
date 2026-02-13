@@ -26,7 +26,8 @@ We consider a bivariate copula model for stage ($H$) and discharge ($Q$). The re
 
 The **conditional density of discharge given stage** is the engine of our predictive model:
 
-$$f(q \mid h^*) = c(u^*, v) \cdot f_{Q}(q)$$
+$$f(q \mid h^{\ast}) = c(u^{\ast}, v) \cdot f_{Q}(q)$$
+
 
 Where:
 * $u^* = F_{H}(h^*)$ is the observed stage transformed to the uniform (percentile) scale.
@@ -36,35 +37,33 @@ Where:
 
 
 ---
-
 ## 3. Practical Simulation Recipe
 
-Regardless of the Bayesian sampler used (MCMC, HMC, etc.), the predictive simulation for a given stage $h^*$ follows this pattern for each posterior sample $(k)$:
+To generate the forecast, we propagate posterior parameter samples $(k)$ through the following workflow:
 
-### Sub-step 1: Transform to Uniform Space
-Transform the observed stage $h^*$ using the stage marginal CDF:
-$$u^* = F_{H}(h^*)$$
+### Sub-step 1: Stage Transformation
+Transform the observed stage $h^{\ast}$ into the uniform space $u^{\ast}$ using the stage marginal CDF:
+
+$$u^{\ast} = F_{H}(h^{\ast})$$
 
 ### Sub-step 2: Generate Conditional Samples
-Use the copula to generate a value $v^{(k)}$ from the conditional distribution of $V$ given $U = u^*$. This is conceptually sampling from:
-$$V^{(k)} \sim p(v \mid u^*)$$
+Use the copula model to generate a value $v^{(k)}$ from the conditional distribution of $V$ given $U = u^{\ast}$. This represents the likely "percentile" of discharge for that specific stage:
+
+$$v^{(k)} \sim p(v \mid u^{\ast})$$
 
 ### Sub-step 3: Back-transform to Discharge
-Convert the uniform value $v^{(k)}$ back to discharge units ($m^3/s$) using the inverse marginal distribution:
+Convert the uniform value $v^{(k)}$ back into physical units ($m^{3}/s$) using the inverse marginal distribution of discharge:
+
 $$q^{(k)} = F_{Q}^{-1}(v^{(k)})$$
 
-
-
 ---
-
 ## 4. Decision-Ready Metrics
 
-The set of samples $\{q^{(k)}\}$ forms the **Posterior Predictive Distribution**. From this, we can compute operational metrics directly:
+The collection of all generated samples $\{q^{(k)}\}$ forms the **Full Predictive PDF**.
 
 | Metric | Calculation | Interpretation |
 | :--- | :--- | :--- |
-| **Median Discharge** | 50th percentile of $\{q^{(k)}\}$ | The "best guess" discharge at stage $h^*$. |
+| **Median Discharge** | 50th percentile of $\{q^{(k)}\}$ | The "best guess" discharge value. |
 | **Uncertainty Band** | 5th–95th percentiles | The range of plausible discharge values. |
-| **Flood Probability** | Fraction where $q^{(k)} > q_{flood}$ | Probability current stage implies a flood. |
-
+| **Flood Probability** | Fraction where $q^{(k)} > q_{flood}$ | Probability that the stage implies a flood. |
 ---
