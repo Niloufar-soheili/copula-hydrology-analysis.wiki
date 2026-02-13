@@ -11,7 +11,7 @@ Directly modeling the numerator, $f(x, y)$, is statistically difficult for non-G
 
 ---
 
-## 2. Sklar’s Theorem: The "Magic" of Separation
+## 2. Sklar’s Theorem
 
 **Sklar’s Theorem** states that any multivariate joint distribution $F$ can be uniquely decomposed into its marginal properties and its dependence structure:
 
