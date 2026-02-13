@@ -15,26 +15,60 @@ $$u_i = F_X(x_i; \theta)$$
 Essentially, we are converting our raw data (e.g., $m^3/s$ or $mm$) into **percentiles**.
 
 ---
-
 ## 2. Choosing the Right Marginal Model
 
-You have two primary paths for modeling marginals. Your choice depends on whether you want a purely data-driven approach or a smooth, parametric model for forecasting.
-
-### A. Parametric Marginals (Recommended for Bayesian Forecasting)
-You fit a known statistical distribution to your data.
-* **Common Hydrologic Distributions**: 
-    * **Gamma / Pearson Type III**: Great for skewed streamflow or rainfall.
-    * **Lognormal**: Standard for many hydrologic variables.
-    * **GEV (Generalized Extreme Value)**: Essential if you are focusing on floods or droughts.
-* **Estimation**: Use Maximum Likelihood Estimation (MLE) or L-Moments to find the parameters ($\alpha, \beta, \text{etc.}$).
-
-### B. Empirical Marginals (Non-parametric)
-You use the ranks of the data without assuming a distribution shape.
-* **Formula**: $u_i = \frac{rank(x_i)}{n + 1}$
-* **Pros**: Perfectly captures any weird "bumps" in your data; no distribution bias.
-* **Cons**: Cannot extrapolate beyond the highest/lowest values in your record.
+You have two primary paths for modeling marginals. Your choice depends on whether you want a purely data‑driven approach or a smooth, parametric model for forecasting.
 
 ---
+
+### A. Parametric Marginals (Recommended for Bayesian Forecasting)
+
+You fit a known statistical distribution to your data.  
+Hydrologic variables are typically positive, skewed, and sometimes heavy‑tailed, so the most commonly used marginal families are:
+
+* **Gamma / Pearson Type III**  
+  Flexible for non‑negative, right‑skewed variables.
+
+* **Lognormal**  
+  Appropriate when variability is multiplicative and the log‑transformed data are approximately normal.
+
+* **Weibull**  
+  Useful when the distribution shape changes gradually and tail behavior needs flexibility.
+
+* **GEV (Generalized Extreme Value)**  
+  Used when modeling block maxima or minima (e.g., annual extremes).
+
+* **GPD (Generalized Pareto Distribution)**  
+  Used for threshold exceedances and tail modeling.
+
+**Estimation:**  
+Use Maximum Likelihood Estimation (MLE), L‑moments, or Bayesian estimation to obtain parameters such as shape, scale, and location.
+
+---
+
+### B. Empirical Marginals (Non‑parametric)
+
+You use the ranks of the data without assuming a distribution shape.
+
+* **Formula:**  
+
+$$
+u_i = \dfrac{rank(x_i)}{n + 1}
+$$
+
+
+* **Pros:**  
+  - Captures the exact distribution of the observed data  
+  - No assumptions about shape or tail behavior  
+
+* **Cons:**  
+  - Cannot extrapolate beyond observed values  
+  - Produces no smooth density (step function)  
+  - Not suitable for likelihood‑based or Bayesian inference  
+
+---
+
+
 
 ## 3. The Implementation Workflow
 
