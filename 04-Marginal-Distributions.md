@@ -92,18 +92,5 @@ Once the best marginal $F(x)$ is selected, transform your entire dataset into un
 
 ---
 
-## 4. Why This Matters for Bayesian Inference
-
-In the **Bayesian Copula** approach, the parameters of these marginals can be treated as "nuisance parameters" or estimated simultaneously with the copula parameter. 
-
-If you are following the **Madadgar & Moradkhani** approach:
-1.  You fit the marginals first (Inference Functions for Margins - IFM).
-2.  The resulting $u$ and $v$ values are fed into the Copula Likelihood.
-3.  The final forecast $f(y|x)$ is "wrapped" back into the original scale using the **Inverse CDF** ($F_Y^{-1}$).
-
-> **Warning:** If your marginals don't pass the GoF tests, the "Uniform" variables won't actually be uniform. This will create "ghost" dependencies in your copula that don't exist in reality.
-
----
-
 ## Next Steps
 Now that your variables are transformed into the $U \in [0, 1]$ space, we can move to **Step 3: Copula Selection & Fitting**, where we choose the mathematical shape of the dependence.
