@@ -57,13 +57,17 @@ Convert the uniform value $v^{(k)}$ back into physical units ($m^{3}/s$) using t
 $$q^{(k)} = F_{Q}^{-1}(v^{(k)})$$
 
 ---
-## 4. Decision-Ready Metrics
 
-The collection of all generated samples $\{q^{(k)}\}$ forms the **Full Predictive PDF**.
 
-| Metric | Calculation | Interpretation |
+### Decision-Making
+Instead of treating the rating curve as a single fixed line, you now treat it as a **probability distribution**. By analyzing the statistical properties of this "cloud" of $k$ samples, you can provide actionable metrics:
+
+| Metric | How to Compute from $\{q^{(k)}\}$ | Practical Application |
 | :--- | :--- | :--- |
-| **Median Discharge** | 50th percentile of $\{q^{(k)}\}$ | The "best guess" discharge value. |
-| **Uncertainty Band** | 5th–95th percentiles | The range of plausible discharge values. |
-| **Flood Probability** | Fraction where $q^{(k)} > q_{flood}$ | Probability that the stage implies a flood. |
+| **Median Discharge** | Find the 50th percentile (the middle value) of all samples. | Used for **daily record-keeping** and water balance reporting. |
+| **Uncertainty Band** | Find the interval between the 5th and 95th percentiles. | Vital for **engineering safety**; shows the reliability of the curve at high stages. |
+| **Flood Probability** | Count how many samples exceed a limit $q_{flood}$ and divide by total samples $k$. | Direct **risk percentage** for emergency management and evacuation warnings. |
+| **Low-flow Risk** | Calculate the fraction of samples falling below a minimum threshold $q_{min}$. | Used for **environmental monitoring** and managing water restriction triggers. |
+
+---
 ---
